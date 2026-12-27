@@ -16,6 +16,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 body {
   font-family: var(--font-primary);
   color: var(--text-primary);

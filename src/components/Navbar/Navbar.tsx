@@ -39,8 +39,9 @@ const menuIcons: Record<string, React.ReactNode> = {
   ),
   services: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5h16v14H4z" />
-      <path d="M4 9h16M9 5v4M15 5v4M8 13h2M14 13h2M8 16h2M14 16h2" />
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      <path d="M2 13h20" />
     </svg>
   ),
   portfolio: (
@@ -98,7 +99,7 @@ export default function Navbar() {
           }
         });
       },
-      { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' }
+      { threshold: 0, rootMargin: '-90px 0px -55% 0px' }
     );
 
     sections.forEach((section) => {

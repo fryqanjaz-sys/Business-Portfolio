@@ -64,6 +64,7 @@
 }
 
 .footerLink {
+  display: inline-block;
   font-size: var(--fs-small);
   color: rgba(255, 255, 255, 0.6);
   transition: all 0.3s ease;
@@ -72,11 +73,11 @@
 
 .footerLink:hover {
   color: var(--color-primary);
-  transform: translateX(4px);
+  transform: translateX(-4px);
 }
 
 [dir="ltr"] .footerLink:hover {
-  transform: translateX(-4px);
+  transform: translateX(4px);
 }
 
 .contactItem {

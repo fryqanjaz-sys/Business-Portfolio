@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useScrollReveal, useStaggerReveal } from '../../hooks/useScrollReveal';
 import styles from './Services.module.css';
@@ -6,47 +5,118 @@ import styles from './Services.module.css';
 const serviceData = {
   ar: {
     title: 'خدماتنا',
-    subtitle: 'الضيافة والتوثيق',
-    more: 'عرض المزيد',
-    less: 'عرض أقل',
+    subtitle: 'حلول متكاملة لفعالياتك ومناسباتك',
     items: [
-      { title: 'الضيافة والترفيه', description: 'نضيف لمناسبتك لمسات الضيافة السعودية وتجارب ترفيهية متكاملة.', details: ['تقديم الضيافة العربية وخدمات القهوجية.', 'تنظيم فقرات الزفة والفرق الشعبية.', 'تأجير الجلسات والكراسي والطاولات عند الحاجة.'] },
-      { title: 'التوثيق والإعلام', description: 'نوثق تفاصيل مناسبتك ونتائجها بصور ومواد احترافية تحفظ أجمل اللحظات.', details: ['تصوير وتوثيق كواليس الحفل.', 'إنتاج صور احترافية للتفاصيل والنتائج النهائية.'] },
-      { title: 'التخطيط والتصميم الأولي', description: 'نحوّل الفكرة إلى خطة واضحة وتصوّر بصري متكامل قبل التنفيذ.', details: ['تصميم خطة الحفل والمودبورد.', 'تصميم الدعوات الإلكترونية.', 'إعداد العروض الفنية وتنسيق عقود الموردين.'] },
-      { title: 'الديكور والتنسيق الميداني', description: 'ننسق المكان ليعكس هوية المناسبة ويمنح الضيوف تجربة متناسقة.', details: ['تنسيق الهياكل والخلفيات والكوشة.', 'تنسيق الورود والبالونات.', 'تجهيز الجلسات وطاولات الاستقبال والمداخل.'] },
-      { title: 'الإضاءة والصوت والمؤثرات', description: 'نجهز الحلول التقنية المناسبة للمكان ونضبط تفاصيلها أثناء الفعالية.', details: ['تجهيز الإضاءة الديكورية والموجهة.', 'توفير وتشغيل الأنظمة الصوتية المناسبة.', 'إضافة المؤثرات الخاصة مثل البخار وإضاءات الزفة.'] },
-      { title: 'الإشراف وإدارة يوم الحفل', description: 'يتابع فريقنا الميداني كل التفاصيل لضمان سير الحفل بسلاسة وإتقان.', details: ['تواجد فريق ميداني للمتابعة خطوة بخطوة.', 'إدارة الموردين والجدول الزمني للفعالية.', 'التعامل مع الطوارئ الميدانية بسرعة واحترافية.'] },
+      {
+        title: 'ضيافة',
+        description: 'نقدم تجربة ضيافة سعودية أصيلة تعكس الكرم وترتقي باستقبال ضيوفك في مختلف المناسبات والفعاليات.',
+        details: [
+          'تقديم القهوة السعودية والشاي والمشروبات التقليدية.',
+          'تنظيم الضيافة للفعاليات الرسمية والمناسبات الخاصة.',
+          'تجهيز أركان الضيافة وتنسيقها بأسلوب أنيق.',
+        ],
+      },
+      {
+        title: 'توفير الكوادر',
+        description: 'نوفر كوادر مدربة ومؤهلة لإدارة وتشغيل الفعاليات والاستقبال بدقة واحترافية عالية.',
+        details: [
+          'توفير فرق الاستقبال والتنظيم وإدارة الحشود.',
+          'كوادر ضيافة وخدمة عملاء بمظهر مهني لائق.',
+          'إشراف ميداني يضمن سير العمل بسلاسة وإتقان.',
+        ],
+      },
+      {
+        title: 'هدايا',
+        description: 'نُعدّ هدايا وتوزيعات مميزة مصممة بعناية لتترك أثراً جميلاً لدى ضيوفك وشركائك في كل مناسبة.',
+        details: [
+          'تجهيز هدايا الوفود والشخصيات الرسمية والشركات.',
+          'تنسيق وتغليف التوزيعات الخاصة بالمناسبات والفعاليات.',
+          'تخصيص الهدايا بما يتوافق مع هوية المناسبة أو الجهة.',
+        ],
+      },
+      {
+        title: 'خدمة الأسر المنتجة',
+        description: 'ندعم الأسر المنتجة ونُبرز منتجاتها اليدوية والغذائية عبر تجهيز مشاركاتها وتقديمها في الفعاليات والمناسبات.',
+        details: [
+          'تنسيق مشاركة الأسر المنتجة في الفعاليات والمعارض.',
+          'إدراج منتجات الأسر المنتجة ضمن الضيافة والتوزيعات.',
+          'تجهيز منصات العرض وتنظيم حركة الزوار ودعم المبيعات.',
+        ],
+      },
     ],
   },
   en: {
     title: 'Our Services',
-    subtitle: 'Hospitality & Documentation',
-    more: 'Show more',
-    less: 'Show less',
+    subtitle: 'Integrated solutions for your events and occasions',
     items: [
-      { title: 'Hospitality & Entertainment', description: 'We add Saudi hospitality and engaging entertainment experiences to your occasion.', details: ['Arabic hospitality and coffee service.', 'Entrance ceremonies and traditional performances.', 'Seating, chair, and table rentals when needed.'] },
-      { title: 'Documentation & Media', description: 'We preserve your event highlights through professional photography and media.', details: ['Behind-the-scenes event documentation.', 'Professional photography of the details and final result.'] },
-      { title: 'Planning & Initial Design', description: 'We turn the initial idea into a clear plan and complete visual direction.', details: ['Event plan and moodboard design.', 'Custom electronic invitations.', 'Art direction and supplier contract coordination.'] },
-      { title: 'Decor & On-site Coordination', description: 'We coordinate the venue to reflect the occasion and create a consistent guest experience.', details: ['Structures, backdrops, and stage design.', 'Floral and balloon arrangements.', 'Guest seating, reception tables, and entrance setup.'] },
-      { title: 'Lighting, Sound & Effects', description: 'We prepare and operate the technical solutions suited to the venue and event.', details: ['Decorative and focused lighting setup.', 'Sound systems suited to the venue.', 'Special effects such as haze and entrance lighting.'] },
-      { title: 'On-day Management', description: 'Our field team follows every detail to keep the event smooth and well-executed.', details: ['A field team present throughout the event.', 'Supplier and event schedule management.', 'Fast, professional handling of on-site emergencies.'] },
+      {
+        title: 'Hospitality',
+        description: 'We deliver authentic Saudi hospitality that reflects generosity and elevates guest reception across events and occasions.',
+        details: [
+          'Saudi coffee, tea, and traditional beverage service.',
+          'Hospitality setup for official events and private occasions.',
+          'Elegantly styled and coordinated hospitality stations.',
+        ],
+      },
+      {
+        title: 'Workforce Provision',
+        description: 'We provide trained and qualified staff to run events and guest reception with precision and professionalism.',
+        details: [
+          'Reception, organizing, and crowd management teams.',
+          'Professional hospitality and guest-service personnel.',
+          'On-site supervision ensuring smooth operations.',
+        ],
+      },
+      {
+        title: 'Gifts',
+        description: 'We curate thoughtful gifts and giveaways designed to leave a lasting impression on your guests and partners.',
+        details: [
+          'Gifts for delegations, VIPs, and corporate partners.',
+          'Styled packaging and event giveaways for every occasion.',
+          'Custom touches aligned with your event or brand identity.',
+        ],
+      },
+      {
+        title: 'Productive Families Service',
+        description: 'We support productive families by showcasing their homemade and handcrafted goods at events and occasions.',
+        details: [
+          'Coordinating productive families’ participation in events and exhibitions.',
+          'Featuring their products in hospitality spreads and gift boxes.',
+          'Booth setup, visitor flow organization, and on-site support.',
+        ],
+      },
     ],
   },
 };
 
 const serviceIcons = [
-  <svg key="hospitality" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10h16v9H4z" /><path d="M7 10V7a5 5 0 0 1 10 0v3M2 19h20M8 22h8" /></svg>,
-  <svg key="media" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 7 4-3h10l4 3v13H3z" /><circle cx="12" cy="13" r="4" /><path d="M9 4.5 10 7h4l1-2.5" /></svg>,
-  <svg key="planning" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v15H4z" /><path d="M8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></svg>,
-  <svg key="decor" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M7 21h10" /><path d="M5 8c0 4 2 6 7 6s7-2 7-6" /></svg>,
-  <svg key="technical" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="8" /><path d="m5.5 5.5 13 13M18.5 5.5l-13 13" /></svg>,
-  <svg key="management" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>,
+  <svg key="hospitality" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 10h16v9H4z" />
+    <path d="M7 10V7a5 5 0 0 1 10 0v3M2 19h20M8 22h8" />
+  </svg>,
+  <svg key="staffing" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>,
+  <svg key="gifts" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="8" width="18" height="4" rx="1" />
+    <path d="M12 8v13" />
+    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+  </svg>,
+  <svg key="families" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 9l2-5h14l2 5" />
+    <path d="M3 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0" />
+    <path d="M5 12v8h14v-8" />
+    <path d="M9 20v-5h6v5" />
+  </svg>,
 ];
 
 export default function Services() {
   const { language } = useLanguage();
   const data = serviceData[language];
-  const [showAll, setShowAll] = useState(false);
   const titleRef = useScrollReveal<HTMLDivElement>();
   const gridRef = useStaggerReveal<HTMLDivElement>();
 
@@ -58,7 +128,7 @@ export default function Services() {
           <h2 className="section-title">{data.subtitle}</h2>
         </div>
         <div className={styles.grid} ref={gridRef}>
-          {data.items.slice(0, showAll ? data.items.length : 2).map((item, index) => (
+          {data.items.map((item, index) => (
             <article key={item.title} className={`${styles.card} stagger-item`}>
               <div className={styles.iconWrap}>{serviceIcons[index]}</div>
               <h3 className={styles.cardTitle}>{item.title}</h3>
@@ -72,10 +142,6 @@ export default function Services() {
             </article>
           ))}
         </div>
-        <button type="button" className={styles.moreButton} onClick={() => setShowAll((value) => !value)}>
-          {showAll ? data.less : data.more}
-          <span aria-hidden="true">{showAll ? '−' : '+'}</span>
-        </button>
       </div>
     </section>
   );
