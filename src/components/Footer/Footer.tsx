@@ -5,7 +5,7 @@ import styles from './Footer.module.css';
 
 const footerData = {
   ar: {
-    description: 'نسعى لأن نكون الخيار الأول في استثمار طاقات الشباب وأوقاتهم، وتنمية مهاراتهم الرقمية والفنية والمهنية، بما يسهم في بناء جيل متمكن ومؤثر.',
+    description: 'نقدّم خدمات ضيافة وتنظيم فعاليات بجودة عالية واهتمام بالتفاصيل، لنترك أثرًا موثوقًا يعكس كرم الضيافة السعودية.',
     quickLinks: 'روابط سريعة',
     contact: 'تواصل معنا',
     links: [
@@ -17,12 +17,12 @@ const footerData = {
       { label: 'قيمنا', href: '#values' },
     ],
     address: 'مكة المكرمة، المملكة العربية السعودية',
-    phone: '1667 521 55 966+',
+    phone: '+966 55 821 8662',
     email: 'fryqanjaz@gmail.com',
     copyright: ' © 2026 فريق إنجاز. جميع الحقوق محفوظة.',
   },
   en: {
-    description: 'We strive to be the first choice in investing in youth energies and time, and developing their digital, artistic, and professional skills, contributing to building an empowered and influential generation.',
+    description: 'We deliver high-quality hospitality and event management services with genuine attention to detail, building a trusted reputation that reflects the spirit of Saudi generosity.',
     quickLinks: 'Quick Links',
     contact: 'Contact Us',
     links: [
@@ -34,7 +34,7 @@ const footerData = {
       { label: 'Values', href: '#values' },
     ],
     address: 'Makkah Al-Mukarramah, Saudi Arabia',
-    phone: '+966 55 521 1667',
+    phone: '+966 55 821 8662',
     email: 'fryqanjaz@gmail.com',
     copyright: '© 2026 Injaz. All rights reserved.',
   },
@@ -58,6 +58,7 @@ export default function Footer() {
             <img src={logoImg} alt="Injaz" className={styles.logo} />
             <p className={styles.brandDesc}>{data.description}</p>
             <div className={styles.socials}>
+
               <a href="https://x.com/fryqanjaz" target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="X">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
               </a>
@@ -95,15 +96,22 @@ export default function Footer() {
             <ul className={styles.links}>
               <li className={styles.contactItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                {data.address}
+                <a
+                  href="https://maps.app.goo.gl/My8hV5yQhSBYaxRc6"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.footerLink}
+                >
+                  {data.address}
+                </a>
               </li>
               <li className={styles.contactItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                {data.phone}
+                <a href="tel:+966558218662" className={styles.footerLink}>{data.phone}</a>
               </li>
               <li className={styles.contactItem}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
-                {data.email}
+                <a href={`mailto:${data.email}`} className={styles.footerLink}>{data.email}</a>
               </li>
             </ul>
           </div>
